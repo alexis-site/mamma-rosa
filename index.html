@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mamma Rosa - Trattoria Authentique Italienne à Alès</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #8B261D;        /* Terracotta / Rouge Italien chaleureux */
+            --primary-dark: #661912;
+            --accent: #D4A359;         /* Doré doux / Olive dorée */
+            --secondary: #2C3E35;      /* Vert Sauge Profond */
+            --bg-cream: #FAF6F0;       /* Fond crème chaleureux */
+            --surface: #FFFFFF;
+            --text-dark: #2B2321;
+            --text-muted: #6E6562;
+            --border: #E8DFD5;
+            --font-title: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            --shadow-sm: 0 4px 12px rgba(43, 35, 33, 0.05);
+            --shadow-md: 0 10px 25px rgba(43, 35, 33, 0.08);
+            --shadow-lg: 0 18px 40px rgba(43, 35, 33, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .font-serif {
+            font-family: var(--font-title);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            padding: 20px 0;
+            background: rgba(250, 246, 240, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(232, 223, 213, 0.5);
+        }
+
+        header.scrolled {
+            padding: 12px 0;
+            box-shadow: var(--shadow-sm);
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-text {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--secondary);
+            display: block;
+            margin-top: -4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .btn-nav {
+            background-color: var(--primary);
+            color: white !important;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            transition: transform 0.2s ease, background-color 0.3s ease !important;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-nav::after {
+            display: none !important;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            background: linear-gradient(rgba(43, 35, 33, 0.45), rgba(43, 35, 33, 0.55)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 0 24px;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .badge-rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .badge-rating i {
+            color: #FFD700;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 36px;
+            font-weight: 300;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.3);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 38, 29, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 38, 29, 0.6);
+        }
+
+        .btn-outline {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--text-dark);
+            transform: translateY(-2px);
+        }
+
+        /* --- Quick Info Strip --- */
+        .info-strip {
+            background-color: var(--surface);
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            border: 1px solid var(--border);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            background: #FDF4E7;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .info-text h4 {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 2px;
+        }
+
+        .info-text p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- Section Styling --- */
+        section {
+            padding: 90px 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 60px;
+        }
+
+        .section-subtitle {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 0 auto;
+        }
+
+        /* --- À Propos --- */
+        .about-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            object-fit: cover;
+            height: 480px;
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: var(--secondary);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            max-width: 200px;
+        }
+
+        .about-badge .number {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            line-height: 1;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .about-badge .text {
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        .about-content h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 24px;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .features-list i {
+            color: var(--secondary);
+        }
+
+        /* --- Menu Section --- */
+        .menu-section {
+            background-color: var(--surface);
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 24px;
+            border-radius: 30px;
+            border: 1px solid var(--border);
+            background: transparent;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active, .tab-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .menu-grid {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-cream);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .menu-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .menu-info {
+            flex-grow: 1;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 6px;
+        }
+
+        .menu-title {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+        }
+
+        .menu-price {
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .menu-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .menu-badge {
+            display: inline-block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            background: #E8F0EC;
+            color: var(--secondary);
+            border-radius: 4px;
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        /* --- Avis / Testimonials --- */
+        .reviews-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .overall-rating {
+            text-align: center;
+            background: var(--surface);
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .big-score {
+            font-family: var(--font-title);
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .stars-big {
+            color: #FFD700;
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .review-card {
+            background: var(--surface);
+            padding: 28px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .user-info h4 {
+            font-size: 1rem;
+            margin-bottom: 2px;
+        }
+
+        .user-info span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .review-body p {
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            font-style: italic;
+        }
+
+        .review-date {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 16px;
+            display: block;
+        }
+
+        /* --- Horaires & Contact --- */
+        .contact-section {
+            background: var(--surface);
+        }
+
+        .contact-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contact-info-box {
+            background: var(--bg-cream);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .contact-info-box h3 {
+            font-size: 2rem;
+            margin-bottom: 24px;
+            color: var(--primary);
+        }
+
+        .contact-detail {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .contact-detail i {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-top: 4px;
+        }
+
+        .contact-detail h5 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .contact-detail p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .hours-list {
+            margin-top: 20px;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            font-size: 0.95rem;
+        }
+
+        .hours-row.active {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .map-box {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            height: 100%;
+            min-height: 400px;
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* --- Modal Réservation --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--surface);
+            padding: 40px;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 60px 24px 30px;
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .footer-about p {
+            color: #A39B98;
+            font-size: 0.9rem;
+        }
+
+        .footer-links h4, .footer-contact h4 {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: #A39B98;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+        }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: #8C8481;
+            font-size: 0.85rem;
+        }
+
+        /* --- Responsive Styles --- */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+
+            .about-grid, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .about-badge {
+                right: 10px;
+                bottom: -10px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: white;
+                flex-direction: column;
+                justify-content: center;
+                transition: 0.3s ease;
+                box-shadow: var(--shadow-md);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .menu-item {
+                flex-direction: column;
+            }
+
+            .menu-img {
+                width: 100%;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div>
+                    <span class="logo-text">Mamma Rosa</span>
+                    <span class="logo-sub">Trattoria Italiana</span>
+                </div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À Propos</a></li>
+                <li><a href="#menu">Notre Menu</a></li>
+                <li><a href="#avis">Avis Clients</a></li>
+                <li><a href="#contact">Contact & Horaires</a></li>
+                <li><a href="tel:0982675948" class="btn-nav"><i class="fa-solid fa-phone"></i> 09 82 67 59 48</a></li>
+            </ul>
+            <div class="mobile-toggle" id="mobileToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="accueil">
+        <div class="hero-content">
+            <div class="badge-rating">
+                <i class="fa-solid fa-star"></i>
+                <span><strong>4,8 / 5</strong> sur Google (310+ avis)</span>
+            </div>
+            <h1>Une Cuisine Italienne Authentique & Fait Maison</h1>
+            <p>Découvrez la vraie trattoria familiale au cœur d'Alès. Une maman en cuisine, son fils au service et l'amour des bonnes choses dans chaque assiette.</p>
+            <div class="hero-btns">
+                <a href="#menu" class="btn btn-primary"><i class="fa-solid fa-utensils"></i> Découvrir le Menu</a>
+                <button onclick="openModal()" class="btn btn-outline"><i class="fa-solid fa-calendar-check"></i> Réserver une table</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Info Strip -->
+    <div class="info-strip">
+        <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="info-text">
+                <h4>Adresse</h4>
+                <p>7 Rue des Hortes, Alès</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="info-text">
+                <h4>Ouverture</h4>
+                <p>Ouvert ce soir · Ferme à 23:00</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-euro-sign"></i></div>
+            <div class="info-text">
+                <h4>Budget Moyen</h4>
+                <p>20–30 € par personne</p>
+            </div>
+        </div>
+        <div class="info-item">
+            <div class="info-icon"><i class="fa-solid fa-bag-shopping"></i></div>
+            <div class="info-text">
+                <h4>Services</h4>
+                <p>Sur place & Vente à emporter</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- À Propos Section -->
+    <section id="apropos">
+        <div class="about-grid">
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80" alt="Cuisine italienne fait maison chez Mamma Rosa">
+                <div class="about-badge">
+                    <div class="number">100%</div>
+                    <div class="text">Fait Maison & Recettes Familiales</div>
+                </div>
+            </div>
+            <div class="about-content">
+                <span class="section-subtitle">Une Histoire de Famille</span>
+                <h3>Comme à la maison, directement venue d'Italie</h3>
+                <p>Bienvenue chez <strong>Mamma Rosa</strong>, une pépite culinaire nichée au centre d'Alès. Notre philosophie est simple : vous offrir une cuisine généreuse, sincère et préparée avec le cœur.</p>
+                <p>Dans notre trattoria, c'est la maman qui œuvre aux fourneaux pour concocter des plats traditionnels italiens selon des recettes transmises de génération en génération. Au service, son fils vous accueille avec un sourire chaleureux et une attention de chaque instant.</p>
+                <ul class="features-list">
+                    <li><i class="fa-solid fa-check-circle"></i> Produits frais & ingrédients soigneusement sélectionnés</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Pâtes gourmandes & Lasagnes maison réconfortantes</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Le légendaire Tiramisu de la Mamma</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Ambiance conviviale, intimiste et commerçante</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="menu-section" id="menu">
+        <div class="section-header">
+            <span class="section-subtitle">Saveurs Authentiques</span>
+            <h2 class="section-title">Notre Carte & Spécialités</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="filterMenu('all')">Tout</button>
+            <button class="tab-btn" onclick="filterMenu('antipasti')">Antipasti</button>
+            <button class="tab-btn" onclick="filterMenu('plats')">Plats & Lasagnes</button>
+            <button class="tab-btn" onclick="filterMenu('desserts')">Desserts</button>
+        </div>
+
+        <div class="menu-grid">
+            <!-- Antipasti 1 -->
+            <div class="menu-item" data-category="antipasti">
+                <img src="https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?auto=format&fit=crop&w=300&q=80" alt="Planche Antipasti" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <h4 class="menu-title">Antipasto della Mamma</h4>
+                        <span class="menu-price">14,50 €</span>
+                    </div>
+                    <p class="menu-desc">Assortiment de charcuteries italiennes d'exception, mozzarella di bufala, légumes grillés à l'huile d'olive et focaccia maison.</p>
+                    <span class="menu-badge">Spécialité</span>
+                </div>
+            </div>
+
+            <!-- Antipasti 2 -->
+            <div class="menu-item" data-category="antipasti">
+                <img src="https://images.unsplash.com/photo-1592417817098-8f3d6ef23a85?auto=format&fit=crop&w=300&q=80" alt="Bruschetta Pomodoro" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <h4 class="menu-title">Bruschetta Traditionnelle</h4>
+                        <span class="menu-price">9,00 €</span>
+                    </div>
+                    <p class="menu-desc">Pain campagnard grillé frotté à l'ail, tomates fraîches marinées au basilic, huile d'olive extra vierge et copeaux de parmesan.</p>
+                </div>
+            </div>
+
+            <!-- Plats 1 -->
+            <div class="menu-item" data-category="plats">
+                <img src="https://images.unsplash.com/photo-1621996346565-e3d5d6281288?auto=format&fit=crop&w=300&q=80" alt="Lasagnes Maison" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <h4 class="menu-title">Lasagne Classique au Ragoût</h4>
+                        <span class="menu-price">16,50 €</span>
+                    </div>
+                    <p class="menu-desc">Feuilles de pâtes fraîches maison, ragù bolognais mijoté pendant 6h, béchamel onctueuse et mozzarella fondante.</p>
+                    <span class="menu-badge">Incontournable</span>
+                </div>
+            </div>
+
+            <!-- Plats 2 -->
+            <div class="menu-item" data-category="plats">
+                <img src="https://images.unsplash.com/photo-1608897013039-887f21d8c804?auto=format&fit=crop&w=300&q=80" alt="Pâtes Carbonara" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <h4 class="menu-title">Rigatoni alla Carbonara</h4>
+                        <span class="menu-price">15,50 €</span>
+                    </div>
+                    <p class="menu-desc">La vraie recette romaine : guanciale croustillant, jaunes d'œufs frais, pecorino romano AOP et poivre noir concassé (sans crème !).</p>
+                </div>
+            </div>
+
+            <!-- Plats 3 -->
+            <div class="menu-item" data-category="plats">
+                <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=300&q=80" alt="Tagliatelles Truffe" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <h4 class="menu-title">Tagliatelles Tartufo & Porcini</h4>
+                        <span class="menu-price">18,00 €</span>
+                    </div>
+                    <p class="menu-desc">Pâtes fraîches maison, crème de truffe noire d'été, cèpes poêlés et persil frais.</p>
+                </div>
+            </div>
+
+            <!-- Desserts 1 -->
+            <div class="menu-item" data-category="desserts">
+                <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=300&q=80" alt="Tiramisu Maison" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <h4 class="menu-title">Le Tiramisu Tradizionale</h4>
+                        <span class="menu-price">7,50 €</span>
+                    </div>
+                    <p class="menu-desc">Biscuits imbibés d'un expresso intense, crème de mascarpone aérée et saupoudrage de cacao amer. Préparé chaque matin par la Mamma.</p>
+                    <span class="menu-badge">Coup de Cœur</span>
+                </div>
+            </div>
+
+            <!-- Desserts 2 -->
+            <div class="menu-item" data-category="desserts">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=300&q=80" alt="Panna Cotta" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <h4 class="menu-title">Panna Cotta aux Fruits Rouges</h4>
+                        <span class="menu-price">6,50 €</span>
+                    </div>
+                    <p class="menu-desc">Panna cotta onctueuse à la vanille de Madagascar, coulis maison de fruits rouges du moment.</p>
+                </div>
+            </div>
+
+            <!-- Desserts 3 -->
+            <div class="menu-item" data-category="desserts">
+                <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=300&q=80" alt="Affogato" class="menu-img">
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <h4 class="menu-title">Affogato al Caffè</h4>
+                        <span class="menu-price">5,50 €</span>
+                    </div>
+                    <p class="menu-desc">Une boule de glace artisanale à la vanille "noyée" dans un ristretto italien bien chaud et gourmand.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avis Clients -->
+    <section id="avis">
+        <div class="section-header">
+            <span class="section-subtitle">Témoignages</span>
+            <h2 class="section-title">Ce que disent nos clients</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="reviews-container">
+            <div class="overall-rating">
+                <div>
+                    <div class="big-score">4,8</div>
+                    <div class="stars-big">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Basé sur 310 avis vérifiés sur Google Maps</p>
+                </div>
+            </div>
+
+            <div class="reviews-grid">
+                <!-- Avis 1 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-header">
+                            <div class="avatar">BC</div>
+                            <div class="user-info">
+                                <h4>Bruno Compan</h4>
+                                <span>Local Guide · 454 avis</span>
+                            </div>
+                        </div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="review-body">
+                            <p>« Un accueil chaleureux, un cadre sympathique, une cuisine authentique. Voilà tout ce qui caractérise Mamma Rosa. Je ne peux que conseiller vivement ce restaurant, allez-y, régalez-vous ! »</p>
+                        </div>
+                    </div>
+                    <span class="review-date">Visité en avril</span>
+                </div>
+
+                <!-- Avis 2 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-header">
+                            <div class="avatar" style="background-color: var(--secondary);">C</div>
+                            <div class="user-info">
+                                <h4>Camille</h4>
+                                <span>Local Guide · 238 avis</span>
+                            </div>
+                        </div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="review-body">
+                            <p>« Une maman en cuisine et son fils au service. Dommage que je ne puisse pas mettre davantage d'étoiles parce qu'ils sont adorables tous les 2. La nourriture est bonne et généreuse en quantité ! »</p>
+                        </div>
+                    </div>
+                    <span class="review-date">Visité en juin</span>
+                </div>
+
+                <!-- Avis 3 -->
+                <div class="review-card">
+                    <div>
+                        <div class="review-header">
+                            <div class="avatar" style="background-color: var(--accent); color: var(--text-dark);">PL</div>
+                            <div class="user-info">
+                                <h4>Perrine Ld</h4>
+                                <span>Local Guide · 69 avis</span>
+                            </div>
+                        </div>
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="review-body">
+                            <p>« Je suis tombée par hasard sur cette petite trattoria car en déplacement pour le travail dans la zone et c’est une vraie pépite. Accueil adorable et cuisine comme à la maison italienne. J’ai adoré ! »</p>
+                        </div>
+                    </div>
+                    <span class="review-date">Visité en mars</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Horaires -->
+    <section class="contact-section" id="contact">
+        <div class="section-header">
+            <span class="section-subtitle">Nous Trouver</span>
+            <h2 class="section-title">Horaires & Localisation</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="contact-wrapper">
+            <div class="contact-info-box">
+                <h3>Rendez-nous visite</h3>
+                
+                <div class="contact-detail">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h5>Adresse</h5>
+                        <p>7 Rue des Hortes, 30100 Alès</p>
+                        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">Code Plus : 43CM+R3 Alès</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h5>Téléphone</h5>
+                        <p><a href="tel:0982675948" style="color: var(--primary); font-weight: 600;">09 82 67 59 48</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <i class="fa-solid fa-utensils"></i>
+                    <div>
+                        <h5>Services disponibles</h5>
+                        <p>Repas sur place · Vente à emporter</p>
+                    </div>
+                </div>
+
+                <div class="hours-list">
+                    <h5 style="margin-bottom: 12px; font-size: 1.1rem;">Horaires d'ouverture</h5>
+                    <div class="hours-row">
+                        <span>Lundi - Mardi</span>
+                        <span>Fermé</span>
+                    </div>
+                    <div class="hours-row active">
+                        <span>Mercredi - Dimanche</span>
+                        <span>12:00–14:30 · 19:00–23:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2861.986877991054!2d4.078239676722839!3d44.1249216710839!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12b4421b5853f069%3A0xb35e72d21fa40a02!2s7%20Rue%20des%20Hortes%2C%2030100%20Al%C3%A8s!5e0!3m2!1sfr!2sfr!4v1700000000000!5m2!1sfr!2sfr" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Réservation -->
+    <div class="modal" id="reservationModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3 style="font-size: 1.8rem; color: var(--primary); margin-bottom: 10px;">Réserver une table</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Remplissez le formulaire ci-dessous ou appelez-nous directement au <a href="tel:0982675948" style="color: var(--primary); font-weight:600;">09 82 67 59 48</a>.</p>
+            
+            <form onsubmit="handleReservation(event)">
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" class="form-control" required placeholder="Ex: Jean Dupont">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Heure</label>
+                        <input type="time" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Personnes</label>
+                        <select class="form-control">
+                            <option>2 personnes</option>
+                            <option>3 personnes</option>
+                            <option>4 personnes</option>
+                            <option>5+ personnes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" class="form-control" required placeholder="06 00 00 00 00">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">Confirmer la réservation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-logo">Mamma Rosa</div>
+                <p>Trattoria italienne familiale à Alès. Cuisine authentique, produits frais et ambiance chaleureuse comme à la maison.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tripadvisor"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#apropos">À Propos</a></li>
+                    <li><a href="#menu">Notre Carte</a></li>
+                    <li><a href="#avis">Avis Clients</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact Direct</h4>
+                <p style="color: #A39B98; font-size: 0.9rem; margin-bottom: 8px;"><i class="fa-solid fa-location-dot" style="color: var(--accent); margin-right: 8px;"></i> 7 Rue des Hortes, 30100 Alès</p>
+                <p style="color: #A39B98; font-size: 0.9rem; margin-bottom: 8px;"><i class="fa-solid fa-phone" style="color: var(--accent); margin-right: 8px;"></i> 09 82 67 59 48</p>
+                <p style="color: #A39B98; font-size: 0.9rem;"><i class="fa-solid fa-euro-sign" style="color: var(--accent); margin-right: 8px;"></i> 20 - 30 € par personne</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Mamma Rosa Alès - Tous droits réservés. Restaurant Italien Authentique.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript intégré -->
+    <script>
+        // Header scroll behavior
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileToggle.querySelector('i');
+            if(navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileToggle.querySelector('i');
+                if(icon) {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // Menu Filtering
+        function filterMenu(category) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Set active button
+            event.target.classList.add('active');
+
+            const items = document.querySelectorAll('.menu-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Modal Reservation
+        const modal = document.getElementById('reservationModal');
+
+        function openModal() {
+            modal.style.display = 'flex';
+            setTimeout(() => {
+                modal.classList.add('show');
+            }, 10);
+        }
+
+        function closeModal() {
+            modal.classList.remove('show');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        function handleReservation(event) {
+            event.preventDefault();
+            alert('Merci pour votre demande de réservation ! Mamma Rosa vous recontactera rapidement par téléphone pour confirmer votre table.');
+            closeModal();
+        }
+    </script>
+</body>
+</html>
